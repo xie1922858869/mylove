@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=yes">
+  <title>一份神秘礼物😈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://y.cf6.top/static/pop_up_love/style.css">
+  <style>
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal {
+      background-color: #fff;
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      width: 90%;
+      max-width: 400px;
+      padding: 0;
+      overflow: hidden;
+    }
+    .modal-header {
+      background-color: #f5f5f5;
+      padding: 12px 20px;
+      border-bottom: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+    }
+    .modal-subtitle {
+      padding: 24px 20px;
+      font-size: 16px;
+      color: #333;
+    }
+    .modal-actions {
+      padding: 0 20px 20px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .btn-start {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+    .btn-start:hover {
+      background-color: #0069d9;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div class="modal-backdrop" id="start-backdrop" aria-hidden="false">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <span class="gift-icon"></span>
+          <h2 class="modal-title" id="modal-title">🎁 神秘礼物</h2>
+        </div>
+        <div class="modal-subtitle">一份神秘礼物，确定要打开吗？</div>
+        <div class="modal-actions">
+          <button class="btn-start" id="confirm-btn" autofocus>确定</button>
+        </div>
+      </div>
+    </div>
+    <div id="popup-layer" aria-live="polite" aria-atomic="false"></div>
+  </div>
+
+  <audio id="bgMusic" preload="auto" loop>
+    <source src="https://sf5-hl-cdn-tos.douyinstatic.com/obj/ies-music/7368349122016529202.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const img = '';
+    const heading = "💝 我的宝"
+
+    const blessings="天冷记得添衣<br/>按时吃饭别饿<br/>多喝水润润喉<br/>下雨记得带伞<br/>保持好心情呀<br/>每天都要开心<br/>愿你事事顺心<br/>烦恼都离你远去<br/>笑容常在你脸上<br/>平安健康最重要<br/>愿你被世界温柔待<br/>每天都有小幸运<br/>压力别太大了<br/>学会放松自己<br/>愿你睡得安稳<br/>醒来又是好天气<br/>照顾好自己呀<br/>别让自己太累了<br/>愿你无忧无虑<br/>快乐围绕着你<br/>记得按时吃饭哦<br/>愿你每天都充实<br/>做喜欢的事开心<br/>遇到困难别慌张<br/>总会有解决办法<br/>愿你坚强又勇敢<br/>每天都有新希望<br/>阳光洒满你生活<br/>愿你温暖又明亮<br/>别委屈了自己呀<br/>愿你自由又洒脱<br/>每天都有好心情<br/>注意保暖别感冒<br/>多吃水果补维生素<br/>走路小心别摔跤<br/>愿你事事都如意<br/>愿你平安每一天<br/>愿你健康常相伴<br/>愿你快乐无烦恼<br/>愿你幸福又美满<br/>愿你每天都甜蜜<br/>愿你被爱包围着<br/>早上起来开窗通风<br/>愿你生活有诗意<br/>愿你日子有滋味<br/>愿你每天都精彩<br/>愿你笑容比花甜<br/>愿你每天都轻松<br/>愿你没有烦心事<br/>愿你每天都开心过<br/>记得给自己放个假<br/>别给自己太大压力<br/>愿你简单又快乐<br/>愿你纯粹又美好<br/>愿你每天都有收获<br/>愿你努力有回报<br/>愿你梦想都实现<br/>愿你前路都坦荡<br/>愿你未来皆可期<br/>愿你每天都有光<br/>多喝热汤暖暖胃<br/>少吃点辛辣刺激的<br/>注意劳逸结合呀<br/>愿你每天都有惊喜<br/>愿你每天都有感动<br/>愿你身边有温暖<br/>愿你心中有阳光<br/>愿你每天都有好心情<br/>愿你每天都笑嘻嘻<br/>愿你每天都乐呵呵<br/>天冷别只要风度<br/>健康比啥都重要<br/>愿你平安喜乐呀<br/>愿你万事胜意呀<br/>愿你岁岁常欢愉<br/>愿你年年皆胜意<br/>愿你朝朝暮暮都开心<br/>愿你时时刻刻都快乐<br/>愿你分分秒秒都幸福<br/>愿你每天都有好运气<br/>愿你每天都有小确幸<br/>愿你每天都有新发现<br/>愿你每天都有小进步<br/>愿你每天都有小温暖<br/>愿你每天都有小甜蜜<br/>愿你每天都有小轻松<br/>愿你每天都有小自由<br/>愿你每天都有小满足<br/>愿你每天都有小幸福<br/>愿你一切都好好的";
+    const blessing =blessings.split('<br/>')
+
+
+  </script>
+    <script src="https://y.cf6.top/static/pop_up_love/blessing.js"></script>
+</body>
+</html>
+
